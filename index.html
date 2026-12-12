@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1f">
+<title>كافيه وبلايستيشن — نظام الأجهزة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bff'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="storageBanner" class="banner warn hidden" role="alert"></div>
+  <div id="appError" class="banner err hidden" role="alert"><span></span><button class="btn small" onclick="location.reload()">تحديث الصفحة</button></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PS</div>
+      <div class="brand-text">
+        <h1 id="shopName">كافيه وبلايستيشن</h1>
+        <div class="sub"><span id="todayLabel">—</span> · <span class="clock-inline" id="clock">--:--</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-stations" class="view">
+      <div class="quickstats" id="quickStats"></div>
+      <div class="stations-grid" id="stationsGrid"></div>
+    </section>
+
+    <section id="view-today" class="view hidden">
+      <div class="section-title">ملخص اليوم</div>
+      <div class="stat-grid" id="todayStats"></div>
+      <div class="section-title">أجهزة مفتوحة دلوقتي</div>
+      <div class="list-card" id="openStations"></div>
+      <div class="section-title">الأكثر طلباً</div>
+      <div class="list-card" id="topItems"></div>
+      <div class="section-title">آخر الفواتير</div>
+      <div class="list-card" id="recentInvoices"></div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <div class="section-title">إعدادات المحل</div>
+      <div class="card form" id="shopSettings"></div>
+      <div class="section-title">الأجهزة والأسعار</div>
+      <div class="card" id="stationsSettings"></div>
+      <div class="section-title">منيو الكافيه</div>
+      <div class="card" id="menuSettings"></div>
+      <div class="section-title">البيانات</div>
+      <div class="card" id="dataSettings"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="stations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="7.2" width="18.8" height="9.6" rx="4.8"/><path d="M7.4 12h3.2M9 10.4v3.2"/><circle cx="16" cy="11.2" r=".9"/><circle cx="18" cy="13.4" r=".9"/></svg>الأجهزة</button>
+    <button class="tab" data-tab="today"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>اليوم</button>
+    <button class="tab" data-tab="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.5 14.6a1.8 1.8 0 0 0 .36 1.98l.07.07a2.1 2.1 0 1 1-2.97 2.97l-.07-.07a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.65V21a2.1 2.1 0 1 1-4.2 0v-.1A1.8 1.8 0 0 0 8.4 19.2a1.8 1.8 0 0 0-1.98.36l-.07.07a2.1 2.1 0 1 1-2.97-2.97l.07-.07a1.8 1.8 0 0 0 .36-1.98 1.8 1.8 0 0 0-1.65-1.1H2a2.1 2.1 0 1 1 0-4.2h.1a1.8 1.8 0 0 0 1.65-1.1 1.8 1.8 0 0 0-.36-1.98l-.07-.07a2.1 2.1 0 1 1 2.97-2.97l.07.07a1.8 1.8 0 0 0 1.98.36h.09A1.8 1.8 0 0 0 9.6 3.1V3a2.1 2.1 0 1 1 4.2 0v.1a1.8 1.8 0 0 0 1.1 1.65 1.8 1.8 0 0 0 1.98-.36l.07-.07a2.1 2.1 0 1 1 2.97 2.97l-.07.07a1.8 1.8 0 0 0-.36 1.98v.09a1.8 1.8 0 0 0 1.65 1.1H21a2.1 2.1 0 1 1 0 4.2h-.1a1.8 1.8 0 0 0-1.65 1.1z"/></svg>الإعدادات</button>
+  </nav>
+</div>
+
+<div id="sheetRoot"></div>
+<div id="toastRoot"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
