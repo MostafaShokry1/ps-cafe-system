@@ -1,3 +1,30 @@
+# PlayStation + Café Manager
+
+An Arabic (RTL) web app that runs a PlayStation venue and a café from one screen: every console with a live timer and time limit, drinks added per console, printable invoices, a daily summary, and settings for prices and the menu.
+
+**Live app:** https://mostafashokry1.github.io/ps-cafe-system/
+
+## Highlights
+
+- Console cards: available, running, paused, running out, finished
+- Live timer and countdown against a time limit, with a warning before it ends
+- Café menu per console, editable quantities, custom items with their own price
+- Close a session and print the invoice (80 mm thermal or A4)
+- Daily summary: collected income, open consoles, most ordered items, reprint any invoice
+- Settings: shop name, currency, hourly price per console, billing step, devices and menu
+- Backup export and import, plus error handling for full or blocked browser storage
+
+## Stack
+
+Plain HTML, CSS and JavaScript, no build step and no backend. Data is kept in the browser's localStorage.
+
+```bash
+node --test tests/logic.test.js   # 22 logic tests
+node tests/e2e.mjs                # 18 real-browser tests
+```
+
+---
+
 # نظام كافيه وبلايستيشن
 
 تطبيق ويب عربي (RTL) لإدارة أجهزة البلايستيشن والكافيه في نفس الوقت. شغال في المتصفح على الموبايل والتابلت والكمبيوتر، من غير أي إنترنت أو تثبيت.
